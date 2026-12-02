@@ -2,10 +2,17 @@
 
 <!-- AI agents: After completing changes to this project, add a terse TLDR style bullet describing the change under today's date heading (## YYYY-MM-DD), newest date first. Create the date heading if it does not exist. No versioning is required. -->
 
-## 2026-11-26
+## 2026-12-02
 
-- Packaged for Devin with optional `skill-creator`, explicit post-edit validation and Claude-only trigger runner guidance.
-- Added Devin authoring guidance and opt-in `validate_skill.py --target devin` frontmatter checks.
+- Reviews now open with up to 5 themes: causes several findings share, without per-finding detail. The HTML report takes them as `{"themes": [...], "findings": [...]}` and shows them under the verdict and at the top of the brief. With themes, the verdict's reasons shrink to a count per cell. Agent findings show their location under the text instead of in a column, and long paths or regexes wrap. Rows that do nothing on click no longer highlight on hover. The "agent" cell is now "Agent review". Source lines cap at 130 characters on wide (2K+) windows.
+- New failure modes: Contradiction and Railroading.
+- `max-load-tokens` raised 10500 -> 12000 for the review additions. The copied brief's "cut words, not behaviour" now exempts agent review findings.
+- Reviews dispatch a read-only logic review sub-agent (`references/logic-review.md`) that checks what the skill does and how, reporting at most 5 confirmed findings that change its output. Confirmed logic findings block; ones that change behaviour go to the user before fixing.
+- Devin port: packaged as a plugin with optional `skill-creator`, explicit post-edit validation, Devin authoring guidance and opt-in `--target devin` checks.
+
+## 2026-12-01
+
+- Validator: `.md` references that resolve outside the skill directory (`../x.md`, absolute paths) no longer count toward the token budget or prose findings. Loader checks still see them.
 
 ## 2026-11-18
 
